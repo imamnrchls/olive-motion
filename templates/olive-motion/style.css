@@ -742,3 +742,14 @@ body.opened .hero-inner > * { animation: olive-title-in var(--t-title) calc(var(
 .credit .lk-brand:hover { opacity: 1; }
 .credit .lk-logo { display: block; width: 124px; height: auto; }
 .credit .lk-url { display: block; margin-top: 5px; font-size: 10px; letter-spacing: .14em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* Shared guestbook: load more, retry, check-in card */
+.send:disabled { opacity: .65; cursor: progress; box-shadow: none; }
+#gb-retry, #wishes-more { display: block; margin: .9rem auto 0; }
+.checkin { display: flex; align-items: center; gap: 1rem; margin-top: 1.4rem; padding: .9rem 1rem; border: 1px dashed var(--gold-soft); border-radius: 10px; background: rgba(255, 255, 255, .6); text-align: left; }
+.ci-qr { flex: none; width: 112px; height: 112px; border-radius: 6px; box-shadow: 0 0 0 1px #cfd8e3; }
+.ci-text { display: grid; gap: .25rem; min-width: 0; }
+.ci-text strong { font: 600 .68rem/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--blue-deep); }
+.ci-code { font: 600 1.15rem/1.2 var(--sans); letter-spacing: .2em; color: var(--navy); overflow-wrap: anywhere; }
+.ci-text p { margin: 0; font-size: .85rem; line-height: 1.4; color: var(--muted); }
+@media (max-width: 359px) { .checkin { flex-direction: column; text-align: center; } }

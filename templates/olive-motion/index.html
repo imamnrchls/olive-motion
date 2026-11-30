@@ -163,6 +163,8 @@
         <h2 class="script">Ucapan &amp; Doa</h2>
         <p class="rsvp-lede">Berikan ucapan, harapan, dan doa terbaik untuk kedua mempelai.</p>
         <p class="note" id="demo-note" hidden><strong>Mode contoh.</strong> Ucapan hanya tersimpan di perangkat ini.</p>
+        <p class="note" id="gb-note" role="status" hidden></p>
+        <button class="pill small" id="gb-retry" type="button" hidden>Coba Lagi</button>
         <div class="tally">
           <div class="total"><strong id="wish-total">0</strong><span>Ucapan</span></div>
           <div class="yes"><strong id="count-yes">0</strong><span>Hadir</span></div>
@@ -178,10 +180,15 @@
             <label><input type="radio" name="attendance" value="yes" required><span>Hadir</span></label>
             <label><input type="radio" name="attendance" value="no"><span>Tidak Hadir</span></label>
           </fieldset>
+          <div id="pax-field" hidden>
+            <label class="field-label" for="f-pax">Jumlah tamu yang hadir</label>
+            <select id="f-pax" name="pax"></select>
+          </div>
           <button class="send" type="submit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5 21 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Kirim Ucapan</button>
           <p class="status" id="reply-status" role="status"></p>
         </form>
         <ol class="wishes" id="wishes" aria-label="Ucapan tamu"></ol>
+        <button class="pill small" id="wishes-more" type="button" hidden>Muat lebih banyak</button>
       </article>
     </section>
 

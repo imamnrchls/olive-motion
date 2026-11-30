@@ -33,6 +33,20 @@ Optional fields: `shortDate`, `quote`, `inviteLine`, `couple[].instagram`, `stre
 
 The scene layers can be regenerated with `python templates/olive-motion/tools/draw.py` (requires Pillow). It reads `assets/backdrop.webp` and `tools/source/botanical.webp`.
 
+## Lembar Kabar guestbook (optional)
+
+With a `guestbook` block in the event's `wedding.js` (and `demo: false`), wishes and RSVP are stored in the shared Lembar Kabar guestbook (Supabase). Every guest sees the same list, the couple can moderate and export it, and arriving guests can check in at the kiosk with a QR code. Without the block the page behaves as before (demo wishes stay on the device; otherwise an email link).
+
+```js
+guestbook: { url: 'https://PROJECT.supabase.co', anonKey: 'ANON_KEY', slug: 'ayu-raka', appUrl: 'https://bukutamu.lembarkabar.web.id' },
+```
+
+Copy the values from the guestbook admin: **Pengaturan > Integrasi undangan**. The event needs the `embed` feature (and `rsvp` for attendance). `anonKey` is Supabase's public key and is meant to be visible in the page. `slug` defaults to the event `id`; `appUrl` makes the QR encode `/<slug>/u/<code>` instead of the bare code.
+
+- **Personal links**: when `?to=` looks like a guest code (6 or 8 characters; see the *QR undangan* tab), the cover greets the guest by name, the name field is filled in, the party size is limited to the guest's quota, the wish is linked to the code, and a **Kode check-in** card with the QR appears (only when the package includes QR). Unknown codes and plain names (`?to=Ibu+Dewi`) are greeted as before.
+- With the guestbook, a wish is required, attendance is yes/no, and the list refreshes every 30 seconds while the section is visible. When the event has not started, has ended, or the feature is off, the form is replaced by a short message.
+- Serve the page over `http(s)`, not `file://`. `vendor/` holds unmodified copies of the guestbook client and the QR generator; `build.mjs` copies them into `dist/`.
+
 ## Deploy to Vercel
 
 `vercel.json` runs `node build.mjs` and serves `dist/`. It builds the default event (`ayu-raka`). For another wedding, set the build command to `node build.mjs <event-slug>` in `vercel.json` or the project settings.
