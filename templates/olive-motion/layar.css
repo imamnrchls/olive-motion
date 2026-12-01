@@ -201,6 +201,66 @@ img { display: block; }
 .keys kbd { font: 600 1em/1 var(--sans); color: var(--bg-moss); }
 .lk[data-lk-idle] .keys { opacity: 0; }
 
+/* ---------- layar tegak (ponsel, tablet, TV potret) ----------
+   Satuan --u ikut lebar layar, segel turun ke sudut atas dan judul di bawahnya,
+   dinding menjadi 1 kolom x 4 kartu (wallSize 4 diatur di layar.js). */
+@media (max-aspect-ratio: 1/1) {
+  .lk, .lk[data-lk-mode="wall"] {
+    --u: min(2vw, .95vh);
+    --k: 1;
+    --seal: calc(13 * var(--u));
+    --names: calc(8 * var(--u));
+    --floor: calc(5 * var(--u));
+    grid-template-rows: auto minmax(0, 1fr) var(--floor);
+  }
+  .top { padding: calc(var(--seal) * .78 * 1.333 + 3.6 * var(--u)) calc(4 * var(--u)) calc(2.4 * var(--u)); }
+  .title { max-width: 100%; }
+  .names { font-size: min(var(--names), calc(72 * var(--u) / var(--n, 10))); }
+  .kicker, .lk[data-lk-mode="wall"] .kicker { font-size: calc(1.6 * var(--u)); }
+  .date, .lk[data-lk-mode="wall"] .date { display: block; font-size: calc(1.9 * var(--u)); }
+  .date:empty { display: none; }
+  .seal, .lk[data-lk-mode="wall"] .seal { top: calc(2.4 * var(--u)); width: calc(var(--seal) * .78); }
+  .seal.count-l { left: calc(5 * var(--u)); }
+  .seal.count-r { right: calc(5 * var(--u)); }
+  .seal strong, .lk[data-lk-mode="wall"] .seal strong { font-size: calc(3.2 * var(--u)); }
+  .seal span, .lk[data-lk-mode="wall"] .seal span { font-size: calc(1 * var(--u)); letter-spacing: .04em; }
+  .seal small, .lk[data-lk-mode="wall"] .seal small { display: block; font-size: calc(1.05 * var(--u)); }
+  .sc-hang { display: none; }
+  .sc-corner, .lk[data-lk-mode="wall"] .sc-corner { width: calc(17 * var(--u)); }
+
+  .stage { padding: 0 calc(3 * var(--u)); }
+  .wish, .wish[data-lk-length="long"] { width: 100%; }
+  .paper, .wish[data-lk-length="long"] .paper { padding: calc(7 * var(--u)) calc(5 * var(--u)) calc(3.6 * var(--u)); }
+  .trim { width: calc(11 * var(--u)); left: calc(-2.4 * var(--u)); top: calc(-2.4 * var(--u)); }
+  .paper::after { width: calc(11 * var(--u)); right: calc(-2.4 * var(--u)); bottom: calc(-2.4 * var(--u)); }
+  .body { font-size: calc(3 * var(--u)); }
+  .wish[data-lk-length="short"] .body { font-size: calc(4.8 * var(--u)); }
+  .wish[data-lk-length="medium"] .body { font-size: calc(3.6 * var(--u)); }
+  .wish[data-lk-length="long"] .body { font-size: calc(2.5 * var(--u)); line-height: 1.3; }
+  .from { margin-top: calc(2 * var(--u)); }
+  .from strong, .wish[data-lk-length="long"] .from strong { font-size: calc(3.8 * var(--u)); }
+  .from .dash { display: none; }
+  .meta, .wish[data-lk-length="long"] .meta { margin-top: calc(1.6 * var(--u)); font-size: calc(1.7 * var(--u)); }
+  .badge { font-size: calc(1.5 * var(--u)); white-space: nowrap; }
+
+  /* dinding tegak: satu kolom berisi 4 kartu, tata letak kartu sama dengan dinding mendatar */
+  .lk[data-lk-mode="wall"] .stage { flex-wrap: nowrap; flex-direction: column; gap: calc(1.6 * var(--u)); padding: calc(.8 * var(--u)) calc(3 * var(--u)); }
+  .lk[data-lk-mode="wall"] .wish { width: 100%; height: calc((100cqh - 1.6 * var(--u) - 4.8 * var(--u)) / 4); }
+  .lk[data-lk-mode="wall"] .paper { padding: calc(2 * var(--u)) calc(3 * var(--u)) calc(1.6 * var(--u)); }
+  .lk[data-lk-mode="wall"] .wish[data-lk-length] .body { font-size: calc(2.6 * var(--u)); line-height: 1.2; }
+  .lk[data-lk-mode="wall"] .wish[data-lk-length="short"] .body { font-size: calc(3 * var(--u)); }
+  .lk[data-lk-mode="wall"] .wish[data-lk-length="long"] .body { font-size: calc(2.5 * var(--u)); }
+  .lk[data-lk-mode="wall"] .wish[data-lk-length] .from strong { font-size: calc(3.4 * var(--u)); }
+  .lk[data-lk-mode="wall"] .meta { margin: 0 0 calc(.4 * var(--u)); font-size: calc(1.6 * var(--u)); gap: calc(.9 * var(--u)); }
+  .lk[data-lk-mode="wall"] .badge { font-size: calc(1.3 * var(--u)); padding: calc(.5 * var(--u)) calc(1 * var(--u)); }
+
+  .lk[data-lk-state="loading"] .status, .lk[data-lk-state="empty"] .status, .lk[data-lk-state="closed"] .status { top: 50%; width: 88%; font-size: calc(4 * var(--u)); }
+  .lk[data-lk-state="empty"] .status::before, .lk[data-lk-state="closed"] .status::before { width: calc(20 * var(--u)); margin-top: calc(-14 * var(--u)); }
+  .preview-tag { right: 50%; translate: 50% 0; bottom: calc(1.4 * var(--u)); font-size: calc(1.4 * var(--u)); }
+  .lk[data-lk-state="offline"] .status { font-size: calc(1.8 * var(--u)); bottom: calc(5 * var(--u)); }
+  .keys { display: none; }
+}
+
 /* ---------- gerak ---------- */
 @keyframes lk-swing { from { transform: rotate(-2deg); } to { transform: rotate(2.2deg); } }
 @keyframes lk-fade { from { opacity: 0; } }
