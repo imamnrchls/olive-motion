@@ -52,3 +52,13 @@ Copy the values from the guestbook admin: **Pengaturan > Integrasi undangan**. T
 `vercel.json` runs `node build.mjs` and serves `dist/`. It builds the default event (`ayu-raka`). For another wedding, set the build command to `node build.mjs <event-slug>` in `vercel.json` or the project settings.
 
 The GitHub repository is public. Keep guest lists, RSVP records, and other private event data outside it.
+
+## Live wish screen (`C:/Program Files/Git/layar/`)
+
+A projector screen for the wedding day, themed Taman Gading (olive and ivory, jasmine, misty pavilion garden). The engine is shared from the Lembar Kabar guestbook (`vendor/guestbook-layar.js`); the look lives in `layar/`.
+
+- Address: `C:/Program Files/Git/layar/`. It reads the same `guestbook` block as the invitation (the event's `wedding.js`). The event needs the **Layar ucapan** (`layar`) feature on.
+- Two views: `spotlight` (one large wish, default) and `wall` (a 3x3 wall of the latest wishes). Use `?mode=wall` or `?wall`. Keys: `F` full screen, `M` switch view, `Space` next wish.
+- Preview without a server: `C:/Program Files/Git/layar/?demo` plays a sample feed. Without a `guestbook` block the screen also runs in demo mode. `?poll=` and `?dwell=` take milliseconds.
+- Hook it up in the guestbook admin: **Pengaturan > Alamat layar ucapan bertema**, enter `https://YOUR-INVITATION-DOMAINC:/Program Files/Git/layar/`. The "Layar ucapan" button on the Ringkasan tab then opens this screen.
+- `vendor/guestbook-layar.js` (and `.d.ts`) is a byte-for-byte copy of `public/embed/` in the `lembar-digital-guestbook` repository (commit `f42b24a`); do not edit it, overwrite it when the engine is updated.
