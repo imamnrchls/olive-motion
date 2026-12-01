@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#F6F2E4">
+  <title>Layar Ucapan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="preload" as="image" href="../templates/olive-motion/assets/backdrop.webp">
+  <link rel="stylesheet" href="../templates/olive-motion/layar.css">
+  <script type="module" src="../templates/olive-motion/layar.js"></script>
+</head>
+<body>
+<!-- Jalur memakai ../ agar halaman berfungsi di /layar dan /layar/. -->
+<main class="lk" data-lk-root data-lk-state="loading" data-lk-mode="spotlight">
+  <div class="scene" aria-hidden="true">
+    <span class="sc-land"></span>
+    <img class="sc-corner tl" src="../templates/olive-motion/assets/bouquet.webp" alt="">
+    <img class="sc-corner tr" src="../templates/olive-motion/assets/bouquet.webp" alt="">
+    <img class="sc-corner bl" src="../templates/olive-motion/assets/bouquet.webp" alt="">
+    <img class="sc-corner br" src="../templates/olive-motion/assets/bouquet.webp" alt="">
+    <span class="sc-hang l"><img src="../templates/olive-motion/assets/palm.webp" alt=""></span>
+    <span class="sc-hang r"><img src="../templates/olive-motion/assets/palm.webp" alt=""></span>
+  </div>
+
+  <header class="top">
+    <aside class="seal count-l">
+      <strong data-lk-count-guests>0</strong>
+      <span>Tamu hadir</span>
+      <small><b data-lk-count-pax>0</b> orang</small>
+    </aside>
+    <div class="title">
+      <p class="kicker">Doa &amp; Ucapan untuk</p>
+      <h1 class="names" data-lk-couple></h1>
+      <p class="date"></p>
+    </div>
+    <aside class="seal count-r">
+      <strong data-lk-count-wishes>0</strong>
+      <span>Ucapan</span>
+    </aside>
+  </header>
+
+  <div class="stage" data-lk-stage aria-live="polite"></div>
+
+  <p class="status" data-lk-status role="status">Menyiapkan layar…</p>
+
+  <p class="preview-tag" hidden>Pratinjau</p>
+  <p class="keys" aria-hidden="true"><kbd>F</kbd> layar penuh &nbsp;·&nbsp; <kbd>M</kbd> ganti tampilan &nbsp;·&nbsp; <kbd>Spasi</kbd> berikutnya</p>
+
+  <template data-lk-card>
+    <article class="wish">
+      <div class="paper">
+        <img class="trim" src="../templates/olive-motion/assets/bouquet.webp" alt="">
+        <p class="meta"><span class="badge" data-lk-attendance></span><time data-lk-time></time></p>
+        <p class="body" data-lk-body></p>
+        <p class="from"><span class="dash" aria-hidden="true"></span><strong data-lk-name></strong><span class="dash" aria-hidden="true"></span></p>
+      </div>
+    </article>
+  </template>
+</main>
+</body>
+</html>
