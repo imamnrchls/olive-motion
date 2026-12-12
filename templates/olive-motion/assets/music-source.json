@@ -1,0 +1,13 @@
+{
+  "title": "Goldberg Variations, BWV 988 - Variatio 6",
+  "composer": "J. S. Bach (public domain)",
+  "piano": "Kimiko Ishizaka",
+  "project": "https://opengoldbergvariations.org/",
+  "recording": "https://archive.org/details/OpenGoldbergVariations",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "evidence": "https://archive.org/metadata/OpenGoldbergVariations",
+  "source": "https://archive.org/download/OpenGoldbergVariations/Kimiko%20Ishizaka%20-%20J.S.%20Bach-%20-Open-%20Goldberg%20Variations%2C%20BWV%20988%20%28Piano%29%20-%2007%20Variatio%206%20a%201%20Clav.%20Canone%20alla%20Seconda.mp3",
+  "sourceSHA256": "1ace43909558337f5d1a9792c9cb317eadbe9dd5e010192957113e1e07b6c15c",
+  "edits": "Full recording, 1.4 s fade-in, MP3 128 kbps, looped during playback",
+  "sha256": "b7d1e8f0cc4513f0241e849d67222014365d484be7a578a1feb51e69bbb0c40a"
+}
