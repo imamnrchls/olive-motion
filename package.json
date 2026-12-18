@@ -1,0 +1,7 @@
+{
+  "name": "olive-motion",
+  "private": true,
+  "engines": {
+    "node": "26.x"
+  }
+}
